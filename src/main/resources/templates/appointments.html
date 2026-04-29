@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Appuntamenti - Lista</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .actions a {
+            display: inline-block;
+            padding: 6px 12px;
+            margin-right: 5px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .actions a:hover {
+            background-color: #218838;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+
+        a.btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 3px;
+        }
+
+        a.btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Lista Appuntamenti</h1>
+
+        <div class="stats">
+            <strong>Totale appuntamenti:</strong> <span th:text="${totalAppointments}">0</span>
+        </div>
+
+        <div th:if="${appointments.isEmpty()}" class="empty">
+            <p>Nessun appuntamento presente. <a href="/appointments/new">Creane uno nuovo!</a></p>
+        </div>
+
+        <div th:unless="${appointments.isEmpty()}">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titolo</th>
+                        <th>Data</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="app : ${appointments}">
+                        <td th:text="${app.id}">1</td>
+                        <td th:text="${app.title}">Titolo</td>
+                        <td th:text="${app.date}">Data</td>
+                        <td class="actions">
+                            <a th:href="'/appointments/detail/' + ${app.id}">Dettagli</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/appointments/new" class="btn">+ Nuovo Appuntamento</a>
+        <a href="/" class="btn">Torna alla Home</a>
+    </div>
+</body>
+
+</html>

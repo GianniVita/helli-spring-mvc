@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dettagli Appuntamento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .value {
+            color: #333;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .actions {
+            margin-top: 30px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .btn-back {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-list {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-list:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Dettagli Appuntamento</h1>
+
+        <div class="detail-row">
+            <div class="label">ID</div>
+            <div class="value" th:text="${appointment.id}">1</div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Titolo</div>
+            <div class="value" th:text="${appointment.title}">Titolo Appuntamento</div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Descrizione</div>
+            <div class="value" th:text="${appointment.description}">Descrizione dell'appuntamento</div>
+        </div>
+
+        <div class="detail-row">
+            <div class="label">Data</div>
+            <div class="value" th:text="${appointment.date}">2026-05-15</div>
+        </div>
+
+        <div class="actions">
+            <a href="/appointments" class="btn-list">← Torna alla Lista</a>
+            <a href="/" class="btn-back">Home</a>
+        </div>
+    </div>
+</body>
+
+</html>
