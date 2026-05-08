@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>org.lessons.java.spring</groupId>
-	<artifactId>helli-spring-mvc</artifactId>
+	<artifactId>hello-spring-mvc</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>helli-spring-mvc</name>
+	<name>hello-spring-mvc</name>
 	<description/>
 	<url/>
 	<licenses>
